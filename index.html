@@ -465,6 +465,7 @@ function popupHtml(i){
   var lvlL = D.levels[D.l[i]];
   var lvlC = D.levelColors[D.l[i]];
   var unit = ['m', 'm', '°', '', 'm', '%', '%'][D.k[i]];
+  var gmapUrl = 'https://www.google.com/maps/search/?api=1&query=' + latOf(D.my[i]).toFixed(5) + ',' + ((D.mx[i]*360-180).toFixed(5));
   return '<div class="ptitle">' + kindL + '</div>' +
     '<table class="popt">' +
     '<tr><td>Kusur değeri</td><td>' + D.v[i] + ' ' + unit + '</td></tr>' +
@@ -479,7 +480,8 @@ function popupHtml(i){
     '<tr><td>Koordinat (WGS84)</td><td class="coord">lon: ' +
       ((D.mx[i]*360-180).toFixed(5)) + '<br>lat: ' + latOf(D.my[i]).toFixed(5) + '</td></tr>' +
     '<tr><td>OSM id</td><td>' + (D.osmid ? D.osmid[i] : '-') + '</td></tr>' +
-    '</table>';
+    '</table>' +
+    '<a class="gmapbtn" href="' + gmapUrl + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;background:#1B365D;color:#fff;padding:6px 12px;border-radius:4px;font-size:12px;text-decoration:none">🗺 Google Maps\'te Aç ↗</a>';
 }
 
 function latOf(my){
